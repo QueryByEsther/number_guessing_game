@@ -27,3 +27,16 @@ to store player statistics.
 
 ```bash
 ./number_guess.sh
+## Database Setup
+
+Connect to PostgreSQL and create the database:
+
+```sql
+CREATE DATABASE number_guess;
+\c number_guess
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    username VARCHAR(22) UNIQUE NOT NULL,
+    games_played INT DEFAULT 0,
+    best_game INT
+);
